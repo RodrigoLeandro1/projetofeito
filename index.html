@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Para a maior guerreira</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<style>
+:root{
+  --bg:#06060b;
+  --card-bg: rgba(255,255,255,0.03);
+  --accent: #6de0ff;
+  --accent-2: #8a5cff;
+  --muted: rgba(255,255,255,0.70);
+  --glass: rgba(255,255,255,0.03);
+  --danger: #ff8a8a;
+  --btn-bg: linear-gradient(90deg,var(--accent),var(--accent-2));
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;padding:28px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  background:
+    radial-gradient(ellipse at 10% 10%, rgba(138,92,255,0.06), transparent 10%),
+    radial-gradient(ellipse at 90% 80%, rgba(109,224,255,0.03), transparent 10%),
+    var(--bg);
+  color:#fff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow-x:hidden;
+}
+
+/* Container / Card */
+.container{width:100%; max-width:980px; position:relative;}
+.card{
+  position:relative; z-index:1;
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  padding:26px; border-radius:16px; overflow:hidden;
+  box-shadow:0 18px 50px rgba(0,0,0,0.6);
+  border:1px solid rgba(255,255,255,0.04);
+}
+
+/* hearts behind */
+.hearts{position:absolute;inset:0;z-index:0;pointer-events:none}
+.heart{position:absolute;width:16px;height:16px;border-radius:4px;
+  background:linear-gradient(180deg,var(--accent),var(--accent-2));
+  opacity:0.12; animation:rise linear infinite;}
+@keyframes rise{from{transform:translateY(120%) scale(.8);opacity:0.12} to{transform:translateY(-20%) scale(1);opacity:0.9}}
+
+/* PLAYER */
+.music-player {
+  display:flex;flex-direction:column;align-items:center;
+  gap:16px;padding:20px;margin-bottom:18px;
+  border-radius:12px;backdrop-filter:blur(6px);
+  background:linear-gradient(90deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));
+  border:1px solid rgba(255,255,255,0.04);
+}
+.album-art{width:120px;height:120px;border-radius:10px;overflow:hidden;box-shadow:0 8px 25px rgba(0,0,0,0.4);background-color:rgba(255,255,255,0.05)}
+.album-art img{width:100%;height:100%;object-fit:cover;}
+.track-info{text-align:center;}
+.track-title{font-size:18px;font-weight:700;margin:0;color:#fff;}
+.track-artist{font-size:14px;color:var(--muted);margin-top:4px;}
+.progress-container{width:100%;max-width:400px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--muted);}
+.progress{flex:1;height:8px;border-radius:999px;background:rgba(255,255,255,0.08);overflow:hidden;cursor:pointer;}
+.progress>.bar{height:100%;width:0%;background:linear-gradient(90deg,var(--accent),var(--accent-2));transition:width 0.1s linear;}
+.music-controls{display:flex;gap:16px;align-items:center;width:100%;justify-content:center;}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:52px;height:52px;padding:0;border-radius:50%;background:var(--btn-bg);color:#041018;font-weight:700;font-size:20px;border:0;cursor:pointer;box-shadow:0 6px 18px rgba(109,92,255,0.12);transition:transform 0.14s ease,box-shadow 0.14s ease;}
+.icon-btn:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 18px 30px rgba(109,92,255,0.16);}
+.icon-btn.secondary{width:44px;height:44px;font-size:16px;background:rgba(255,255,255,0.05);color:var(--muted);border:1px solid rgba(255,255,255,0.06);}
+
+/* CAROUSEL */
+.carousel-wrap{display:flex;gap:18px;align-items:center;justify-content:center;position:relative;}
+.carousel{width:100%;max-width:720px;height:460px;border-radius:14px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,0.01),rgba(255,255,255,0.00));
+  border:6px solid rgba(255,255,255,0.03);display:flex;align-items:center;justify-content:center;position:relative;}
+.carousel img{width:100%;height:100%;object-fit:cover;display:block;border-radius:8px;}
+.arrow{position:absolute;top:50%;transform:translateY(-50%);
+  background:linear-gradient(90deg,rgba(255,255,255,0.06),rgba(255,255,255,0.02));
+  color:#fff;border-radius:12px;padding:12px;font-size:20px;cursor:pointer;border:1px solid rgba(255,255,255,0.06);
+  box-shadow:0 8px 20px rgba(0,0,0,0.45);}
+.arrow.left{left:12px}.arrow.right{right:12px}
+
+/* Controls row */
+.controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap;}
+.uploads{display:flex;gap:10px;align-items:center;}
+.small-btn{padding:10px 12px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.06);cursor:pointer;color:var(--muted)}
+.count{color:var(--muted);font-size:13px}
+
+/* Text area */
+.text-area{margin-top:18px;display:flex;gap:16px;align-items:flex-start;flex-direction:column;}
+.letter{width:100%;max-height:250px;overflow:auto;padding:16px;border-radius:12px;
+  background:linear-gradient(180deg,rgba(255,255,255,0.01),rgba(255,255,255,0.00));
+  border:1px solid rgba(255,255,255,0.03);color:var(--muted);line-height:1.5;}
+.title{color:#fff;font-weight:700;margin:0;font-size:16px;}
+.age-line{color:var(--muted);font-size:14px;margin-top:4px}
+
+/* RESPONSIVIDADE GERAL */
+@media(max-width:920px){.carousel{height:380px}}
+@media(max-width:620px){
+  body{padding:12px}
+  .carousel{height:260px}
+  .progress-container{max-width:100%;}
+  .track-title{font-size:16px;}
+  .track-artist{font-size:12px;}
+  .album-art{width:80px;height:80px;}
+  .letter{max-height:200px}
+}
+
+/* Tela inicial (botão centralizado) */
+.intro-screen{
+  position:fixed;inset:0;
+  background:radial-gradient(circle at 50% 50%,#0a0a15,#000);
+  display:flex;align-items:center;justify-content:center;
+  z-index:9999;transition:opacity 0.8s ease;
+}
+
+/* Botão "💜 CLIQUE" responsivo */
+.start-btn{
+  font-size:clamp(18px,5vw,24px);
+  padding:clamp(12px,3vw,18px) clamp(36px,8vw,60px);
+  border-radius:40px;border:none;cursor:pointer;
+  background:linear-gradient(90deg,#6de0ff,#8a5cff);
+  color:#fff;font-weight:bold;letter-spacing:1px;
+  box-shadow:0 0 25px rgba(138,92,255,0.5);
+  transition:transform 0.2s ease,box-shadow 0.3s ease;
+}
+.start-btn:hover{transform:scale(1.08);box-shadow:0 0 40px rgba(138,92,255,0.8);}
+.start-btn:active{transform:scale(0.95);}
+.intro-screen.fade-out{opacity:0;pointer-events:none;}
+
+/* Frase "VOCÊ É FODA 💥" responsiva */
+.big-message{
+  position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+  text-align:center;z-index:10001;
+  font-weight:900;color:#fff;
+  text-shadow:0 0 30px #8a5cff,0 0 60px #6de0ff;
+  font-size:clamp(28px,10vw,70px);
+  opacity:0;transform:scale(.8);
+  transition:opacity .4s ease,transform .6s ease;
+  padding:0 10px;
+}
+</style>
+</head>
+<body>
+
+<!-- Tela inicial -->
+<div id="introScreen" class="intro-screen">
+  <button id="startBtn" class="start-btn">💜 CLIQUE</button>
+</div>
+
+<!-- Frase (criada via script) -->
+<div id="mainContent" class="container" style="display:none;">
+  <div class="hearts" id="hearts"></div>
+  <div class="card" id="card">
+    <div class="music-player">
+      <div class="album-art">
+        <img id="albumArtImg" src="img/img1.jpg" alt="Capa">
+      </div>
+      <div class="track-info">
+        <h3 id="trackTitle" class="track-title">Resiliência</h3>
+        <p id="trackArtist" class="track-artist">Tribo da Periferia</p>
+      </div>
+      <div class="progress-container">
+        <span id="currentTime">00:00</span>
+        <div class="progress" id="progress"><div class="bar" id="progressBar"></div></div>
+        <span id="duration">00:00</span>
+      </div>
+      <div class="music-controls">
+        <button class="icon-btn secondary" id="prevBtn">⏮</button>
+        <button class="icon-btn" id="playBtn">►</button>
+        <button class="icon-btn secondary" id="nextBtn">⏭</button>
+      </div>
+    </div>
+
+    <div class="carousel-wrap">
+  <button class="arrow left" id="prevImage">‹</button>
+
+  <div class="carousel" id="carousel">
+    <img src="img/img1.jpg" alt="Foto 1" style="display:block;">
+    <img src="img/img2.jpg" alt="Foto 2" style="display:none;">
+    <img src="img/img3.jpg" alt="Foto 3" style="display:none;">
+    <img src="img/img4.jpg" alt="Foto 4" style="display:none;">
+    <img src="img/img5.jpg" alt="Foto 5" style="display:none;">
+    <img src="img/img6.jpg" alt="Foto 6" style="display:none;">
+    <img src="img/img8.jpg" alt="Foto 8" style="display:none;">
+    <img src="img/img9.jpg" alt="Foto 9" style="display:none;">
+  </div>
+
+  <button class="arrow right" id="nextImage">›</button>
+</div>
+<script>
+// ==== REPRODUTOR DE MÚSICA ====
+const audioPlayer = new Audio();
+let currentTrackIndex = 0;
+let isPlaying = false;
+
+// Lista de músicas (adicione os caminhos corretos dos seus arquivos)
+const playlist = [
+  {
+    title: "Resiliência",
+    artist: "Tribo da Periferia",
+    src: "music/musica.mp3",  // ⬅️ COLOQUE O CAMINHO DO SEU ARQUIVO
+    cover: "img/img1.jpg"
+  }
+  // Adicione mais músicas aqui se quiser:
+  // {
+  //   title: "Outra Música",
+  //   artist: "Outro Artista", 
+  //   src: "music/outra.mp3",
+  //   cover: "img/img2.jpg"
+  // }
+];
+
+// Elementos
+const playBtn = document.getElementById('playBtn');
+const prevBtn = document.getElementById('prevBtn');
+const nextBtn = document.getElementById('nextBtn');
+const progressBar = document.getElementById('progressBar');
+const progress = document.getElementById('progress');
+const currentTimeEl = document.getElementById('currentTime');
+const durationEl = document.getElementById('duration');
+const trackTitle = document.getElementById('trackTitle');
+const trackArtist = document.getElementById('trackArtist');
+const albumArt = document.getElementById('albumArtImg');
+
+// Carregar música
+function loadTrack(index) {
+  const track = playlist[index];
+  audioPlayer.src = track.src;
+  trackTitle.textContent = track.title;
+  trackArtist.textContent = track.artist;
+  albumArt.src = track.cover;
+}
+
+// Play/Pause
+playBtn.addEventListener('click', () => {
+  if (isPlaying) {
+    audioPlayer.pause();
+    playBtn.textContent = '▶';
+    isPlaying = false;
+  } else {
+    audioPlayer.play();
+    playBtn.textContent = '⏸';
+    isPlaying = true;
+  }
+});
+
+// Música anterior
+prevBtn.addEventListener('click', () => {
+  currentTrackIndex = (currentTrackIndex - 1 + playlist.length) % playlist.length;
+  loadTrack(currentTrackIndex);
+  if (isPlaying) audioPlayer.play();
+});
+
+// Próxima música
+nextBtn.addEventListener('click', () => {
+  currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
+  loadTrack(currentTrackIndex);
+  if (isPlaying) audioPlayer.play();
+});
+
+// Atualizar barra de progresso
+audioPlayer.addEventListener('timeupdate', () => {
+  const percent = (audioPlayer.currentTime / audioPlayer.duration) * 100;
+  progressBar.style.width = percent + '%';
+  currentTimeEl.textContent = formatTime(audioPlayer.currentTime);
+});
+
+// Atualizar duração total
+audioPlayer.addEventListener('loadedmetadata', () => {
+  durationEl.textContent = formatTime(audioPlayer.duration);
+});
+
+// Clicar na barra de progresso
+progress.addEventListener('click', (e) => {
+  const rect = progress.getBoundingClientRect();
+  const percent = (e.clientX - rect.left) / rect.width;
+  audioPlayer.currentTime = percent * audioPlayer.duration;
+});
+
+// Próxima música automática ao terminar
+audioPlayer.addEventListener('ended', () => {
+  currentTrackIndex = (currentTrackIndex + 1) % playlist.length;
+  loadTrack(currentTrackIndex);
+  audioPlayer.play();
+});
+
+// Formatar tempo (mm:ss)
+function formatTime(seconds) {
+  if (isNaN(seconds)) return '00:00';
+  const m = Math.floor(seconds / 60);
+  const s = Math.floor(seconds % 60);
+  return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+}
+
+// Carregar primeira música
+loadTrack(0);
+</script>
+<script>
+  
+// === Carrossel automático de imagens fixas ===
+const imagens = document.querySelectorAll('#carousel img');
+let indiceAtual = 0;
+let intervalo;
+
+// Função para mostrar uma imagem por vez
+function mostrarImagem(i) {
+  imagens.forEach((img, idx) => {
+    img.style.display = idx === i ? 'block' : 'none';
+  });
+}
+
+// Função que muda a imagem automaticamente
+function iniciarCarrossel() {
+  intervalo = setInterval(() => {
+    indiceAtual = (indiceAtual + 1) % imagens.length;
+    mostrarImagem(indiceAtual);
+  }, 4000); // troca a cada 4 segundos
+}
+
+// Botões manuais (se quiser trocar antes)
+document.getElementById('prevImage').addEventListener('click', () => {
+  clearInterval(intervalo);
+  indiceAtual = (indiceAtual - 1 + imagens.length) % imagens.length;
+  mostrarImagem(indiceAtual);
+  iniciarCarrossel();
+});
+
+document.getElementById('nextImage').addEventListener('click', () => {
+  clearInterval(intervalo);
+  indiceAtual = (indiceAtual + 1) % imagens.length;
+  mostrarImagem(indiceAtual);
+  iniciarCarrossel();
+});
+
+// Inicia o carrossel ao carregar
+mostrarImagem(0);
+iniciarCarrossel();
+</script>
+
+
+    <div class="text-area">
+      <h3 class="title">Você está se esforçando a</h3>
+      <div class="age-line" id="ageText">calculando...</div>
+      <div class="letter">
+        <strong>Nega,</strong><br><br>
+        Sei que você está passando por um momento muito difícil no trabalho e que as coisas com a sua equipe não estão nada fáceis. dói me ver você se culpando tanto por uma situação que está claramente fora do seu controle.<br><br>
+        Quero que você se lembre de quem você é uma analista incrível, competente, e que é onde está por puro mérito e esforço. Ninguém mais estudou e se dedicou tanto quanto você para alcançar essa posição! Sua capacidade e sua inteligência não estão em discussão, jamais!<br><br>
+        Uma equipe ruim ou um ambiente tóxico não definem o seu valor profissional. Você é a prova de que talento e dedicação existem.<br><br>
+        Por favor, seja gentil consigo mesma. Respire fundo. Estou aqui para o que você precisar, para te ouvir e te apoiar. Lembre-se você é maravilhosa, e essa "barra" vai passar.<br><br>
+      <br><br><em>Com todo o meu amor 💜</em>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+// ==== Cálculo detalhado da idade ====
+const AGE_FROM = new Date(2000, 2, 30, 0, 0, 0); // 30 de março de 2000 (mês 2 = março)
+const ageText = document.getElementById('ageText');
+
+function calcAgeDetailed(from, to) {
+  let year = to.getFullYear() - from.getFullYear();
+  let month = to.getMonth() - from.getMonth();
+  let day = to.getDate() - from.getDate();
+  let hour = to.getHours() - from.getHours();
+  let min = to.getMinutes() - from.getMinutes();
+  let sec = to.getSeconds() - from.getSeconds();
+
+  if (sec < 0) { sec += 60; min -= 1; }
+  if (min < 0) { min += 60; hour -= 1; }
+  if (hour < 0) { hour += 24; day -= 1; }
+  if (day < 0) {
+    const prevMonthLastDay = new Date(to.getFullYear(), to.getMonth(), 0).getDate();
+    day += prevMonthLastDay;
+    month -= 1;
+  }
+  if (month < 0) { month += 12; year -= 1; }
+
+  return { year, month, day, hour, min, sec };
+}
+
+function atualizarTempo() {
+  const agora = new Date();
+  const a = calcAgeDetailed(AGE_FROM, agora);
+
+  // Monta a frase bonita
+  ageText.textContent = 
+    `${a.year} anos, ${a.month} meses, ${a.day} dias, ` +
+    `${a.hour} horas, ${a.min} minutos e ${a.sec} segundos 💪`;
+}
+
+// Atualiza a cada segundo
+setInterval(atualizarTempo, 1000);
+atualizarTempo();
+</script>
+
+<script>
+// Intro e frase responsiva
+document.getElementById('startBtn').addEventListener('click',()=>{
+  const intro=document.getElementById('introScreen');
+  const main=document.getElementById('mainContent');
+  const fireworksContainer=document.createElement('div');
+  Object.assign(fireworksContainer.style,{position:'fixed',inset:'0',zIndex:'10000',pointerEvents:'none'});
+  document.body.appendChild(fireworksContainer);
+
+  const message=document.createElement('div');
+  message.className='big-message';
+  message.textContent='VOCÊ É FODA 💥';
+  document.body.appendChild(message);
+
+  intro.classList.add('fade-out');
+  setTimeout(()=>{
+    intro.style.display='none';
+    message.style.opacity='1';
+    message.style.transform='scale(1)';
+    const interval=setInterval(()=>{
+      const f=document.createElement('div');
+      f.style.position='absolute';
+      f.style.left=Math.random()*100+'%';
+      f.style.bottom='0';
+      f.style.width='3px';
+      f.style.height='60px';
+      f.style.background='linear-gradient(to top,#8a5cff,#6de0ff)';
+      f.style.borderRadius='2px';
+      f.style.opacity='0.9';
+      f.style.transition='transform .8s ease-out,opacity .6s ease';
+      fireworksContainer.appendChild(f);
+      requestAnimationFrame(()=>{
+        f.style.transform=`translateY(-${Math.random()*300+250}px)`;
+        f.style.opacity='0';
+      });
+      setTimeout(()=>f.remove(),1000);
+    },80);
+
+    setTimeout(()=>{
+      clearInterval(interval);
+      message.style.opacity='0';
+      message.style.transform='scale(1.2)';
+      setTimeout(()=>{
+        message.remove();
+        fireworksContainer.remove();
+        main.style.display='block';
+      },800);
+    },3000);
+  },600);
+});
+</script>
+
+</body>
+</html>
